@@ -22,7 +22,7 @@ the account owner rather than assume.
 | Neon (Postgres) | Database behind the API, via Cloudflare Hyperdrive | `wrangler.toml` `[[hyperdrive]]` binding | Free plan — **this is why it hit a hard usage limit and caused a real outage on 2026-11-10**; expected behavior on this tier, not a bug. Worth an upgrade if it recurs. | ✅ confirmed |
 | LiveKit Cloud | Video/audio for live guide↔traveler sessions | `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` secrets, `LIVEKIT_WS_URL` in app configs | Free plan | ✅ confirmed |
 | Mapbox | Place search / map rendering in both apps | `MAPBOX_TOKEN_MOBILE`, `MAPBOX_TOKEN_WEB`, `VITE_MAPBOX_TOKEN` | Free plan | ✅ confirmed |
-| Geoapify | Points-of-interest / route attraction lookups (replaced Overpass, TICKET-43) | `GEOAPIFY_API_KEY`, `livewalk-marketplace-api/src/places.js` | Free plan | ✅ confirmed |
+| Geoapify | Points-of-interest / route attraction lookups (replaced Overpass, TICKET-43); landmark search in the traveler place fields via `GET /api/places/search` (autocomplete, TICKET-80 - one request per debounced search, sharing the same daily free-plan budget; whether that budget covers both uses at our volume is unconfirmed) | `GEOAPIFY_API_KEY`, `livewalk-marketplace-api/src/places.js` | Free plan | ✅ confirmed |
 | Expo EAS | Builds guide + traveler Android APKs (frequent — every test-build cycle) | `eas.json` in both app repos | Starter plan, $19/month | ✅ confirmed |
 | AssemblyAI | Speech-to-text for the voice-command-recognition epic (TICKET-47+), provider decided 2026-11-11 | Not yet wired into code | **Not configured yet** — no account/plan set up; needs doing before TICKET-48 implementation starts | ✅ confirmed (as: not set up) |
 
