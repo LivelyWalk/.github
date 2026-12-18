@@ -16,7 +16,7 @@ the account owner rather than assume.
 
 | Service | Used for | Where configured | Plan / cost | Status |
 |---|---|---|---|---|
-| GitHub (LivelyWalk org) | Source hosting, private repos, Teams, Projects v2 board | org settings | Free plan | ✅ confirmed |
+| GitHub (LivelyWalk org) | Source hosting, private repos, Teams, Projects v2 board; since 2026-12-18 also branch rulesets on the app repos (no direct pushes to `main`, `livekit-v1`, `release/**`) | org settings | Team plan since 2026-12-18 (owner decision): $4 per user per month (github.com/pricing, 2026-12-18), 3 seats = $12/month. Every account with any access to a private repo takes a seat, testers included | ✅ confirmed |
 | Cloudflare Workers | Hosts `livewalk-marketplace-api` at `api.livelywalk.com`; since TICKET-84 also a second Worker, `livewalk-marketplace-api-release` (workers.dev), the release API that release-test builds use; plus a second Hyperdrive, `livewalk-db-release` | `livewalk-marketplace-api/wrangler.toml` (`[env.release]`), `CLOUDFLARE_API_TOKEN` secret, the release Worker's own secrets | Free plan (whether both Workers fit the free plan's shared daily request limit is unconfirmed) | ✅ confirmed (release Worker: ❓ unconfirmed) |
 | Cloudflare Registrar | Owns the `livelywalk.com` domain | n/a (registrar account) | ~€11, believed to be the annual renewal (seen on last invoice; billing cadence not separately verified) | ✅ confirmed (cadence: best guess) |
 | Neon (Postgres) | Database behind the API, via Cloudflare Hyperdrive | `wrangler.toml` `[[hyperdrive]]` binding | Free plan — **this is why it hit a hard usage limit and caused a real outage on 2026-11-10**; expected behavior on this tier, not a bug. Worth an upgrade if it recurs. | ✅ confirmed |
