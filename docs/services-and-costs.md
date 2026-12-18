@@ -27,6 +27,18 @@ the account owner rather than assume.
 | Expo EAS | Builds guide + traveler Android APKs (frequent — every test-build cycle) | `eas.json` in both app repos | Starter plan, $19/month | ✅ confirmed |
 | AssemblyAI | Speech-to-text for the voice-command-recognition epic (TICKET-47+), provider decided 2026-11-11 | Not yet wired into code | **Not configured yet** — no account/plan set up; needs doing before TICKET-48 implementation starts | ✅ confirmed (as: not set up) |
 
+## Ongoing fees (confirmed recurring charges)
+
+Only charges confirmed in the table above. Update this list in the same change as the table.
+
+| Service | Charge | Since |
+|---|---|---|
+| Expo EAS (Starter) | $19/month | before 2026-11 |
+| GitHub Team (LivelyWalk org) | $4 per user per month; 3 seats = $12/month | 2026-12-18 |
+| Cloudflare Registrar (`livelywalk.com`) | ~€11, believed yearly (cadence unconfirmed) | n/a |
+
+Monthly total: $31/month, plus the domain renewal.
+
 ## Open questions for the account owner
 
 - Confirm the €11 Cloudflare Registrar charge is actually annual (not some other cadence) next time it's convenient to check.
